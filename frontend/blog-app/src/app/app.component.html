@@ -1,0 +1,21 @@
+<main class="container">
+  <header class="header">
+    <h1>Simple MEAN Blog</h1>
+    <p class="subtitle">Formatted list of articles — Click on the title to view the description</p>
+  </header>
+
+  <ul class="posts">
+    <li *ngFor="let p of posts" class="post-card">
+      <button (click)="toggle(p)" class="post-title" [attr.aria-expanded]="openedId === p.id">
+        <span>{{ p.title }}</span>
+        <span class="chev" [class.open]="openedId === p.id">▾</span>
+      </button>
+
+      <div class="description" [class.show]="openedId === p.id">
+        {{ p.description }}
+      </div>
+    </li>
+  </ul>
+
+  <footer class="footer">Built with Node + Express + Angular</footer>
+</main>
